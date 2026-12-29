@@ -1,0 +1,90 @@
+{
+  "topic": "stacks",
+  "template": "history.py",
+  "class": "History",
+  "static_rules": {
+    "forbidden_imports": [
+      "collections",
+      "queue"
+    ],
+    "forbidden_names": [
+      "deque",
+      "LifoQueue"
+    ],
+    "forbidden_patterns": [
+      {
+        "id": "pop_from_bottom",
+        "description": "pop(0) takes from the bottom of the stack",
+        "message": "pop(0) takes the oldest item, which makes this a queue. A stack takes from the top: use pop() with no argument."
+      }
+    ]
+  },
+  "gaps": [
+    {
+      "id": "gap1",
+      "function": "save_state",
+      "order": 1,
+      "difficulty": "easy",
+      "title": "Remember each change",
+      "task": "Runs just before every change. Push the state onto the undo stack, and empty the redo stack.",
+      "hints": [
+        "Lists have a method that adds an item to the end. The end of the list is the top of your stack.",
+        "A new change means any undone changes can't be redone any more."
+      ],
+      "test_prefix": "test_gap1_",
+      "required_calls": [
+        {
+          "on": "undo_stack",
+          "method": "append"
+        }
+      ]
+    },
+    {
+      "id": "gap2",
+      "function": "undo",
+      "order": 2,
+      "difficulty": "medium",
+      "title": "Make undo work",
+      "task": "Runs when you click Undo. Put the current state on the redo stack, then remove and return the top of the undo stack.",
+      "hints": [
+        "What should happen if there is nothing to undo? Check the undo stack first.",
+        "Save the current state somewhere before you replace it, or redo has nothing to go back to.",
+        "pop() removes and returns the item on top of a stack."
+      ],
+      "test_prefix": "test_gap2_",
+      "required_calls": [
+        {
+          "on": "undo_stack",
+          "method": "pop"
+        },
+        {
+          "on": "redo_stack",
+          "method": "append"
+        }
+      ]
+    },
+    {
+      "id": "gap3",
+      "function": "redo",
+      "order": 3,
+      "difficulty": "harder",
+      "title": "Make redo work",
+      "task": "Runs when you click Redo. Put the current state on the undo stack, then remove and return the top of the redo stack.",
+      "hints": [
+        "Redo is a mirror image of undo. Which stacks swap roles?",
+        "Remember to handle an empty redo stack."
+      ],
+      "test_prefix": "test_gap3_",
+      "required_calls": [
+        {
+          "on": "redo_stack",
+          "method": "pop"
+        },
+        {
+          "on": "undo_stack",
+          "method": "append"
+        }
+      ]
+    }
+  ]
+}
